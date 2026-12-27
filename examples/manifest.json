@@ -1,0 +1,71 @@
+{
+  "project_id": "p",
+  "task_id": "t",
+  "budget": 5,
+  "required_ids": [
+    "required"
+  ],
+  "approved": {
+    "required": "2a547e0c3dc65ede42fbfdb11ea746f27bf43c7c271704ead4a2d9f6bc62e4ab",
+    "evidence": "eb5a583e7d4fd1666d5682978b10c4ecb758c838a49fff0373848727a1af7a91",
+    "other": "3ba9efda0d372bc34fe85b4e59028d526b647ee95f2b8cdfe5b881a2210c59da",
+    "oversize": "ae3e98d2a66320c5dbc33c553b4a3bee9d54de68b322e73ad3242b731351fead"
+  },
+  "references": [
+    {
+      "id": "required",
+      "project_id": "p",
+      "task_ids": [
+        "t"
+      ],
+      "sha256": "d0a3630555bbec7fc05a98d311c23b00fd1ab4d8296ac4a4125976d80b6a6959",
+      "estimated_tokens": 3,
+      "priority": 1,
+      "kind": "context"
+    },
+    {
+      "id": "evidence",
+      "project_id": "p",
+      "task_ids": [
+        "t"
+      ],
+      "sha256": "ee8250fb76e094b34b471f13a73dbbe51d1ae142e9df59d7c0d31ec20f0a0a8e",
+      "estimated_tokens": 2,
+      "priority": 10,
+      "kind": "evidence"
+    },
+    {
+      "id": "other",
+      "project_id": "other",
+      "task_ids": [
+        "t"
+      ],
+      "sha256": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa",
+      "estimated_tokens": 2,
+      "priority": 1,
+      "kind": "evidence"
+    },
+    {
+      "id": "unapproved",
+      "project_id": "p",
+      "task_ids": [
+        "t"
+      ],
+      "sha256": "78ecf09f8df372e1a33305e6a64792b433ea5d39c33e29d182834f9cc3201d1e",
+      "estimated_tokens": 2,
+      "priority": 1,
+      "kind": "evidence"
+    },
+    {
+      "id": "oversize",
+      "project_id": "p",
+      "task_ids": [
+        "t"
+      ],
+      "sha256": "8ffc901fa202ab694e3328a8af6bb7c4cfcec8e51b90d353f73a023d33166734",
+      "estimated_tokens": 10,
+      "priority": 20,
+      "kind": "evidence"
+    }
+  ]
+}
