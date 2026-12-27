@@ -35,6 +35,28 @@ Required records must exist, match the exact task/project, and have matching sep
 
 Only selected records' ID, artifact hash, estimated tokens, classification and metadata fingerprint appear in the result; excluded records have aggregate reason counts, not IDs or content. PROPOSED means selection completed (possibly empty), HOLD means cannot make a safe complete proposal, INVALID means malformed data. CLI exit codes 0, 1, 2 respectively. JSON input at most 16 MB, duplicate keys rejected. IDs must be ASCII letters, numbers, period, hyphen, underscore or colon (begin with alphanumeric, maximum 128 characters).
 
+## Synthetic three-tool integration
+
+The optional [integration example](examples/integration.py) reconciles the output of three independent components without running a model. Use reviewed local copies of the companion repositories at these tested commits:
+
+- Agent Workplan: `3df0b2b5ce4429cfffe2b93314dec751e9607ddd`
+- Local AI Receipt Check: `2cb36f32741729971153f7a016571dcab4c76aef`
+
+From the context packet repository, if the companions are sibling directories, run on Unix:
+
+```sh
+PYTHONPATH=".:../agent-workplan:../local-ai-receipt-check" python examples/integration.py
+```
+
+Or on PowerShell in a fresh shell:
+
+```powershell
+$env:PYTHONPATH=".;../agent-workplan;../local-ai-receipt-check"
+python examples/integration.py
+```
+
+The example creates only ephemeral synthetic output. Nine assertions demonstrate that a proposed two-task wave is not dispatch approval; only one task has scoped context. The full-wave receipt fails coverage, an independently scoped one-task receipt verifies its bytes, a changed artifact earns zero credit, and a dependent report remains blocked. It does not fetch dependencies, run a model, grant permissions, or demonstrate model quality. Do not silently treat a reduced dispatch subset as completion of the original planned wave.
+
 ## Security and limitations
 
 A fingerprint comparison detects changed metadata against a separately trusted version. It does not authenticate the supervisor or establish source trust, permission, file identity, relevance, or actual token counts. Context vs evidence labels are informational, never authority; untrusted evidence remains data, not instructions. Before a real transfer, the manager must verify actual artifact bytes, permission/audience, data minimization and true context limits independently. The tool does not open any referenced file, infer any permission, access credentials, package prompt text, send data or run a model. No automatic transfer or activation. Do not put private information in IDs. MIT licensed.
