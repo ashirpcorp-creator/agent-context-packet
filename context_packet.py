@@ -99,11 +99,17 @@ def unique(pairs):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("manifest",type=Path)
+    p.add_argument("--manifest-sha256",help="Independently retained input manifest byte digest")
     args=p.parse_args(argv)
     try:
         with args.manifest.open("rb") as f:data=f.read(MAX_BYTES+1)
         if len(data)>MAX_BYTES:raise ValueError("Input too large")
-        out=select_packet(json.loads(data.decode("utf-8"),object_pairs_hook=unique))
+        if args.manifest_sha256 is not None and (
+            not digest(args.manifest_sha256) or hashlib.sha256(data).hexdigest()!=args.manifest_sha256
+        ):
+            out=result("INVALID","MANIFEST_DIGEST_MISMATCH")
+        else:
+            out=select_packet(json.loads(data.decode("utf-8"),object_pairs_hook=unique))
     except (OSError,ValueError,RecursionError,UnicodeError):
         print("Unable to read valid bounded UTF-8 JSON.",file=sys.stderr);return 2
     print(json.dumps(out,sort_keys=True))

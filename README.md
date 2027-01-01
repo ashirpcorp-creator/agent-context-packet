@@ -17,6 +17,34 @@ python -m unittest -v
 
 The synthetic example reserves required context, excludes a different-project reference and an unapproved reference, then fills available space using priority. No actual reference contents exist in the example.
 
+### Optional independently pinned input manifest
+
+The approval map is an input supplied by the supervisor. A party that controls
+both a reference row and its approval entry could recompute the fingerprint.
+For a handoff where the entire manifest has already been independently reviewed,
+the supervisor can retain its exact file-byte SHA-256 separately and require it
+at the CLI:
+
+```sh
+python context_packet.py examples/manifest.json --manifest-sha256 2c5d39c66a487d4b2c611d51aefa29e9fd65613afdbc05d4eab6ba7d7dbc89af
+```
+
+This pin is for the synthetic example's complete input bytes, not the
+`manifest_sha256` of an individual selected reference or the artifact's
+`sha256`. The CLI reads the input once within its existing byte bound and
+checks the pin before JSON decoding and selection. An invalid, empty or
+mismatched pin returns INVALID (exit 2) with no selected references and no
+authorization. Byte changes including whitespace invalidate the pin. A valid
+pin does not bypass malformed JSON, conflicting references, scope, budget,
+required-reference or approval checks; normal output and exit statuses remain
+the same. Omit the option for the unchanged legacy CLI; the in-memory
+`select_packet(spec)` API is unchanged.
+
+A digest is not an authentication mechanism. If an untrusted submitter controls
+both the manifest and the expected pin, the check does not establish approval.
+Retain the expected digest independently and verify actual artifacts and
+permission separately. No files other than the manifest are read by this mode.
+
 ## Contract
 
 Exactly six top-level fields:
